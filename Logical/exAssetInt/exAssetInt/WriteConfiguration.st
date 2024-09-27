@@ -28,7 +28,7 @@ FUNCTION_BLOCK WriteConfiguration
 				FileClose_0();
 			
 				Status := ERR_FUB_BUSY;
-				CreateLoggerEntry(exASSETINT_LOG_INFO, ADR('save configuration'), Logger);
+				CreateLoggerEntry(exASSETINT_LOG_INFO, ADR('saving configuration'), Logger);
 				State := 1;
 			END_IF
 
@@ -44,7 +44,7 @@ FUNCTION_BLOCK WriteConfiguration
 			// File opened successful
 			IF FileOpen_0.status = ERR_OK THEN
 				// Generate log entry
-				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('open configuration file ok'), Logger);
+				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('open configuration ok'), Logger);
 				
 				// Remember ident go to next step
 				Ident := FileOpen_0.ident;
@@ -71,7 +71,7 @@ FUNCTION_BLOCK WriteConfiguration
 			// File created successful
 			IF FileCreate_0.status = ERR_OK THEN
 				// Generate log entry
-				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('created configuration file'), Logger);
+				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('create configuration ok'), Logger);
 				
 				// Remember ident go to next step
 				Ident := FileCreate_0.ident;
@@ -96,7 +96,7 @@ FUNCTION_BLOCK WriteConfiguration
 			// File created successful
 			IF FileWrite_0.status = ERR_OK THEN
 				// Generate log entry
-				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('write configuration file ok'), Logger);
+				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('write configuration ok'), Logger);
 				
 				// Go to next step
 				State := 4;
@@ -117,7 +117,7 @@ FUNCTION_BLOCK WriteConfiguration
 			// File created successful
 			IF FileClose_0.status = ERR_OK THEN
 				// Generate log entry
-				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('close configuration file ok'), Logger);
+				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('close configuration ok'), Logger);
 				
 				// Finish up
 				Status := ERR_OK;

@@ -43,7 +43,7 @@ FUNCTION_BLOCK ReadConfiguration
 			// File opened successful
 			IF FileOpen_0.status = ERR_OK THEN
 				// Generate log entry
-				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('opened event configuration'), Logger);
+				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('open configuration ok'), Logger);
 				
 				// Go to next step
 				State := 5;
@@ -66,7 +66,7 @@ FUNCTION_BLOCK ReadConfiguration
 			// File read successful
 			IF FileRead_0.status = ERR_OK THEN
 				// Generate log entry
-				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('read event configuration'), Logger);
+				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('read configuration ok'), Logger);
 
 				State := 6;
 				
@@ -86,7 +86,7 @@ FUNCTION_BLOCK ReadConfiguration
 			// File closed successful
 			IF FileClose_0.status = ERR_OK THEN
 				// Generate log entry
-				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('closed event configuration'), Logger);
+				CreateLoggerEntry(exASSETINT_LOG_ALL, ADR('close configuration ok'), Logger);
 				
 				// Go to next step
 				Status := ERR_OK;
